@@ -8,6 +8,8 @@ present, holds what changed since the last release. Versions follow semantic ver
 
 - `Squares.hasGridPower(square)`: whether the power grid powers a square as the engine decides,
   whatever a mod's replacement of the Lua-visible `square:hasGridPower()` answers.
+- `Tiles.sendEntityTile(isoObject)`: sends the clients the tile and entity `Tiles.setEntityTile`
+  gave an object, in the order a client's SpriteConfig needs.
 
 ## 1.0.0
 

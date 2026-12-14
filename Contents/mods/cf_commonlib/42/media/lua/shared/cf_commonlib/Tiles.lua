@@ -129,7 +129,8 @@ end
 --- Shows the entity `isoObject` as the tile `spriteName` and makes it that tile's entity
 --- (tileEntity). A SpriteConfig takes only its own entity's tiles: one left on another tile is
 --- disowned with a warning wherever the object loads, on each client and after each reload
---- (SpriteConfig.initObjectInfo). Authority only; the caller sends the object on.
+--- (SpriteConfig.initObjectInfo). Authority only; the caller sends the object on, with
+--- Tiles.sendEntityTile unless the game sends it anyway (a build's OnCreate).
 function Tiles.setEntityTile(isoObject, spriteName)
     setTileSprite(isoObject, spriteName)
     local script = Tiles.tileEntity(spriteName)
@@ -143,6 +144,16 @@ function Tiles.setEntityTile(isoObject, spriteName)
         GameEntityFactory.RemoveComponentType(isoObject, componentType)
     end
     GameEntityFactory.CreateIsoObjectEntity(isoObject, script, true)
+end
+
+--- Sends the clients the tile and entity Tiles.setEntityTile gave `isoObject`: the tile first, as
+--- a client's SpriteConfig checks the new entity script against the tile it shows. Single player
+--- has no other copy. Authority only.
+function Tiles.sendEntityTile(isoObject)
+    isoObject:transmitUpdatedSpriteToClients()
+    if isServer() then
+        isoObject:sendSyncEntity(nil)
+    end
 end
 
 --- Shows `wanted` (a list of sprite names, in drawing order) as the overlays of the kind

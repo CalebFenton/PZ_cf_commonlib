@@ -51,10 +51,11 @@ local function setTooltip(option, text)
     option.toolTip.description = about and text and (about .. " <LINE> <LINE> " .. text) or about or text
 end
 
---- Heads `option`'s tooltip with what it does, the sentence of the translation key `key`, as
---- vanilla's crafting recipes say above what they take; a refusal or needs shown later go under it.
-function Needs.describe(option, key)
-    option.about = getText(key)
+--- Heads `option`'s tooltip with what it does, the sentence of the translation key `key` (`...`
+--- its arguments), as vanilla's crafting recipes say above what they take; a refusal or needs
+--- shown later go under it.
+function Needs.describe(option, key, ...)
+    option.about = getText(key, ...)
     setTooltip(option, nil)
 end
 
